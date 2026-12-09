@@ -161,7 +161,7 @@ Khaata-IQ/
     ├── app.py                       # root window, splash -> login -> dashboard flow
     ├── config.py                    # paths, color palette, app constants
     ├── database.py                  # SQLite connection, schema, transactions
-    ├── database/retailiq.db         # demo database used by the app
+    ├── database/khaataiq.db         # demo database used by the app
     ├── backups/                     # created by Settings -> Backup Now
     ├── retailiq.log                 # runtime error log (created automatically)
     ├── test_widgets.py              # small manual widget smoke script (not part of the app)
@@ -197,7 +197,7 @@ Download the repository using **Code → Download ZIP** on GitHub, extract it, a
 python -m venv .venv
 
 # Windows
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
@@ -263,7 +263,7 @@ The included demo database has one administrator account:
 > ⚠️ These are demonstration credentials. There is no in-app "change password" screen yet. To set a new password, run this once from the `Python` folder (replace `NEW_PASSWORD`), then log in with it:
 >
 > ```bat
-> ..\.venv\Scripts\python.exe -c "import bcrypt,sqlite3; c=sqlite3.connect('database/retailiq.db'); c.execute('UPDATE users SET password=? WHERE username=?', (bcrypt.hashpw(b'NEW_PASSWORD', bcrypt.gensalt()).decode(), 'admin')); c.commit()"
+> ..\.venv\Scripts\python.exe -c "import bcrypt,sqlite3; c=sqlite3.connect('database/khaataiq.db'); c.execute('UPDATE users SET password=? WHERE username=?', (bcrypt.hashpw(b'NEW_PASSWORD', bcrypt.gensalt()).decode(), 'admin')); c.commit()"
 > ```
 >
 > If the `users` table is ever empty, the app recreates `admin` / `admin123` on the next start.
@@ -274,25 +274,33 @@ The included demo database has one administrator account:
 
 The screenshots below show the Khaata IQ interface.
 
-| Dashboard | Products |
-|---|---|
-| ![Dashboard](Images/dashboard.png) | ![Products](Images/products.png) |
+## Screenshots
 
-| Inventory | RFID Scanner |
-|---|---|
-| ![Inventory](Images/inventory.png) | ![RFID Scanner](Images/rfid.png) |
+### Dashboard
+![Dashboard](Images/dashboard.png)
 
-| Reports | Analytics |
-|---|---|
-| ![Reports](Images/reports.png) | ![Analytics](Images/analytics.png) |
+### Products
+![Products](Images/products.png)
+
+### Inventory
+![Inventory](Images/inventory.png)
+
+### RFID Scanner
+![RFID](Images/rfid.png)
+
+### Reports
+![Reports](Images/reports.png)
+
+### Analytics
+![Analytics](Images/analytics.png)
 
 ---
 
 ## Database
 
-**Which file is used:** `Python/database/retailiq.db`. The path is built from the location of `config.py` (not from the working directory), so it stays correct wherever the project folder is moved to. The repository includes one demo database at this path; the app uses it directly.
+**Which file is used:** `Python/database/khaataiq.db`. The path is built from the location of `config.py` (not from the working directory), so it stays correct wherever the project folder is moved to. The repository includes one demo database at this path; the app uses it directly.
 
-**Other generated files:** backups go to `Python/backups/retailiq_backup_<timestamp>.db`; while the app runs you may also see `retailiq.db-wal` / `-shm` next to the database (normal for SQLite WAL mode - do not delete them while the app is open).
+**Other generated files:** backups go to `Python/backups/khaataiq_backup_<timestamp>.db`; while the app runs you may also see `khaataiq.db-wal` / `-shm` next to the database (normal for SQLite WAL mode - do not delete them while the app is open).
 
 **Backup / restore:** Settings -> *Backup Now* writes a consistent snapshot. *Restore From Backup* replaces **all** current data with the chosen file (non-Khaata IQ files are rejected) and the app must be restarted afterwards.
 
@@ -300,7 +308,7 @@ The screenshots below show the Khaata IQ interface.
 
 ### Schema
 
-Khaata IQ uses a single local SQLite database (`retailiq.db`, WAL mode) with the following tables:
+Khaata IQ uses a single local SQLite database (`khaataiq.db`, WAL mode) with the following tables:
 
 | Table | Purpose | Key Columns |
 |---|---|---|
