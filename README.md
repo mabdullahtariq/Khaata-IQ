@@ -163,7 +163,7 @@ Khaata-IQ/
     ├── database.py                  # SQLite connection, schema, transactions
     ├── database/khaataiq.db         # demo database used by the app
     ├── backups/                     # created by Settings -> Backup Now
-    ├── retailiq.log                 # runtime error log (created automatically)
+    ├── khaataiq.log                 # runtime error log (created automatically)
     ├── test_widgets.py              # small manual widget smoke script (not part of the app)
     │
     ├── controllers/                 # business logic - one per domain
@@ -274,7 +274,6 @@ The included demo database has one administrator account:
 
 The screenshots below show the Khaata IQ interface.
 
-## Screenshots
 
 ### Dashboard
 ![Dashboard](Images/dashboard.png)
@@ -354,7 +353,8 @@ Khaata IQ uses a single local SQLite database (`khaataiq.db`, WAL mode) with the
 
 ## License
 
-This project is provided as-is for educational and small-business use. Add your preferred license here — for example:
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
 
 ```
 MIT License
@@ -379,12 +379,12 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 ## Credits
 
-- **Application design & development:** Khaata IQ team
-- **GUI Framework:** [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) by Tom Schimansky
-- **RFID Library:** [MFRC522](https://github.com/miguelbalboa/rfid) by Miguel Balboa
-- **Charts:** [Matplotlib](https://matplotlib.org/)
-- **PDF Generation:** [ReportLab](https://www.reportlab.com/)
-- **Excel Generation:** [openpyxl](https://openpyxl.readthedocs.io/)
+- **Development:** Muhammad Abdullah Tariq
+- **GUI Framework:** CustomTkinter
+- **RFID Library:** MFRC522
+- **Charts:** Matplotlib
+- **PDF Generation:** ReportLab
+- **Excel Generation:** openpyxl
 
 ---
 
