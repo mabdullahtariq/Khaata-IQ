@@ -1,0 +1,26 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Runtime files
+*.log
+*.log.*
+*.db-wal
+*.db-shm
+Python/backups/
+
+# Generated exports and receipts (the app recreates these)
+Exports/Reports/*
+Exports/Receipts/*
+Exports/PowerBI/*.csv
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

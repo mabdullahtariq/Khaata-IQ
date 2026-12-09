@@ -1,0 +1,8 @@
+customtkinter
+pillow
+bcrypt
+pyserial
+pandas
+openpyxl
+matplotlib
+reportlab
